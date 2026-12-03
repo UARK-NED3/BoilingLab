@@ -86,6 +86,12 @@ The five deliberately extended 10 kPa tests are separate from model fitting. To 
 
 See [manuscripts/boiling_hysteresis_subatmospheric/README.md](manuscripts/boiling_hysteresis_subatmospheric/README.md) for input schema, generated figures/tables, physical interpretation boundaries, and the two Zenodo dataset DOIs.
 
+## Inverse heat conduction (IHCP)
+
+    python scripts/run_ihcp_analysis.py --input <case folder or CSV> --output-dir <output directory> --plot
+
+The command estimates the surface heat flux and temperature with Beck's sequential function specification method, next to the linear fit. It also reports the transient storage number. With `--uncertainty-times` and the input uncertainties, it adds Monte Carlo U95 for both reductions. The linear fit returns the flux at the centroid of the thermocouple array. During fast temperature changes, that flux differs from the surface flux while R² stays near 1. See [docs/ihcp.md](docs/ihcp.md) for the model, when the two methods differ, and the uncertainty treatment.
+
 ## Scientific cautions
 
 Read [data reduction](docs/data_reduction.md), [multimodal time alignment](docs/multimodal-time-alignment.md), and the relevant BoilingBench card. Check thermocouple order and locations, extrapolation distance, conductivity, pressure/saturation assumptions, calibration, units, sign conventions, regression R², quality fields, missing modalities, and alignment residuals.
