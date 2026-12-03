@@ -73,6 +73,14 @@ four-point linear fit. Low `R2` values flag departures from the one-dimensional
 conduction assumption, sensor issues, or event windows where the fitted
 gradient is less reliable.
 
+A high `R2` does not bound the transient storage error. The fitted gradient is
+the conducted flux at the centroid of the thermocouple array. When the block
+temperature changes, the heat stored between the surface and the centroid
+changes the surface flux by the fraction `Pi = rho c_p z_c |dT_s/dt| / q''`,
+while storage lowers `R2` by only about `0.015 Pi^2` for this geometry. See
+[inverse heat conduction](ihcp.md) for the storage number, the surface-flux
+estimate, and the uncertainty of both reductions.
+
 ## Heat Flux, Wall Superheat, And HTC
 
 The current workflow uses a constant copper thermal conductivity:
